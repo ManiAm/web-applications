@@ -58,7 +58,7 @@ def transfer():
 
 The transfer page renders a form with a visible "Transfer" button. An attacker can load this page inside an invisible iframe, position it so the "Transfer" button sits over their decoy, and trick the user into clicking it.
 
-The [Same-Origin Policy](14_same_origin_policy.md) does not prevent this. It blocks the attacker's JavaScript from *reading* the contents of the cross-origin iframe, but it does not prevent the iframe from loading or the user from interacting with it. Clickjacking does not require the attacker to access the target page's DOM — it only requires the user to click.
+The [Same-Origin Policy](14_same_origin_policy.md) does not prevent this. It blocks the attacker's JavaScript from *reading* the contents of the cross-origin iframe, but it does not prevent the iframe from loading or the user from interacting with it. Clickjacking does not require the attacker to access the target page's [DOM](appendix_dom.md) — it only requires the user to click.
 
 ## Defense: Framing Headers
 

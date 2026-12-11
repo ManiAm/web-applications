@@ -4,7 +4,7 @@
 
 Cross-site scripting (XSS) is a vulnerability that lets an attacker inject and run script inside a page that the victim trusts. Once the script executes, it runs with the same permissions as the page's own JavaScript — it can:
 
-- Read and modify the page content (the DOM).
+- Read and modify the page content (the [DOM](appendix_dom.md)).
 - Read cookies accessible to JavaScript (those without the `HttpOnly` flag).
 - Read data from `localStorage` and `sessionStorage` belonging to the page's origin.
 - Make authenticated requests to the vulnerable website on behalf of the user — the browser automatically attaches session cookies, so the attacker does not need to steal the cookie to abuse the session.

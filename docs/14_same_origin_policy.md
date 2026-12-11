@@ -28,7 +28,7 @@ A script's origin is determined by the page that loaded it, not the URL the scri
 
 ## Same-Origin Policy (SOP)
 
-The Same-Origin Policy (SOP) is a core browser security mechanism. It restricts how a script running on one origin can interact with resources from a different origin — including reading HTTP responses, accessing DOM content in iframes, and accessing browser storage such as `localStorage`.
+The Same-Origin Policy (SOP) is a core browser security mechanism. It restricts how a script running on one origin can interact with resources from a different origin — including reading HTTP responses, accessing [DOM](appendix_dom.md) content in iframes, and accessing browser storage such as `localStorage`.
 
 The following diagram shows what happens when a page on one origin tries to read data from another:
 
