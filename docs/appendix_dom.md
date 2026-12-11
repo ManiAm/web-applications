@@ -8,9 +8,9 @@ The **Document Object Model (DOM)** is a standard interface that lets programs a
 
 When the browser receives an HTML page from the server, it reads the markup and builds a tree of objects in memory — one for each element, piece of text, and so on. This tree is the **DOM tree**.
 
-HTML is a text file. The DOM is a live copy of that structure, held in the browser's memory. JavaScript reads and changes the DOM tree, not the original HTML file. When JavaScript modifies a node — for example, changing a heading's text — the browser updates the tree in memory right away and then repaints the screen on its next drawing cycle so the user sees the change.
+The HTML source is a text file. The DOM is a live representation of that structure, held in the browser's memory. JavaScript reads and changes the DOM tree, not the original HTML file. When JavaScript modifies a node — for example, changing a heading's text — the browser updates the tree in memory right away and then repaints the screen on its next drawing cycle so the user sees the change.
 
-<img src="../pics/DOM.png" alt="segment" width="800">
+<img src="../pics/DOM.png" alt="DOM tree diagram" width="600">
 
 ## Why Was It Created?
 
@@ -18,9 +18,18 @@ In the early days of the web, before browsers supported client-side scripting, H
 
 As browsers introduced JavaScript support in the mid-1990s, browser vendors developed different interfaces for scripts to access and manipulate page elements. Netscape Navigator and Internet Explorer provided incompatible APIs, making cross-browser development difficult.
 
-The **World Wide Web Consortium (W3C)** developed the DOM specification to standardize these interfaces. DOM Level 1, published in 1998, defined a language-independent interface for accessing and manipulating HTML and XML documents. This laid the foundation for interoperable DOM manipulation across browsers.
+The **World Wide Web Consortium (W3C)** developed the DOM specification to standardize these interfaces. DOM Level 1, published in 1998, defined a general-purpose interface for navigating and manipulating any document that has a tree structure. Both HTML and XML documents have that structure — elements nested inside elements — so the same DOM interface works for both. That is why the specification is called the *Document* Object Model, not the "HTML Object Model." In a web browser, the DOM is used with HTML pages. Outside the browser, the same interface is used to work with XML documents such as configuration files and data feeds.
 
-Today the DOM is maintained as a [living standard](https://dom.spec.whatwg.org/) by the **WHATWG** (Web Hypertext Application Technology Working Group), the same group that maintains the HTML specification.
+The specification evolved through several versions:
+
+| Version | Year | Maintained by | What it introduced |
+|---|---|---|---|
+| DOM Level 0 | ~1996 | No formal spec | Not an official standard. Refers to the ad-hoc APIs that Netscape Navigator and Internet Explorer provided before any specification existed. |
+| [DOM Level 1](https://www.w3.org/TR/REC-DOM-Level-1/) | 1998 | W3C | First formal standard. Defined core interfaces for navigating and manipulating HTML and XML document trees — `Document`, `Element`, `Node`, `Text`, and `Attr`. |
+| [DOM Level 2](https://www.w3.org/TR/DOM-Level-2-Core/) | 2000 | W3C | Split into modules: Core, Events, Style (CSS), Traversal and Range, Views, and HTML. Introduced the event model (`addEventListener`), CSS access, and namespace support for XML. |
+| [DOM Level 3](https://www.w3.org/TR/DOM-Level-3-Core/) | 2004 | W3C | Added keyboard event handling, document loading and saving (serialization), XPath support, and document validation. |
+| [DOM Level 4](https://www.w3.org/TR/dom/) | 2015 | W3C | Modernized the API — added `querySelector`, `classList`, mutation observers, and Promises. This was the last numbered W3C release. |
+| [DOM Living Standard](https://dom.spec.whatwg.org/) | 2015–present | WHATWG | The DOM is now maintained as a continuously updated specification by the **WHATWG** (Web Hypertext Application Technology Working Group), the same group that maintains the HTML specification. In 2019, the W3C and WHATWG agreed that the WHATWG living standards are the authoritative versions. |
 
 ## How the Browser Builds the DOM
 
@@ -116,9 +125,9 @@ heading.textContent = "Goodbye";
 heading.innerHTML = "<em>Goodbye</em>";
 ```
 
-The distinction between `textContent` and `innerHTML` is important for security. When used on ordinary content elements, `textContent` inserts plain text — HTML tags in the string are not interpreted as markup. In contrast, `innerHTML` parses the string as HTML and creates corresponding DOM nodes. If untrusted input is passed to `innerHTML`, it may introduce malicious HTML constructs that cause JavaScript execution.
+The distinction between `textContent` and `innerHTML` is important for security. `textContent` inserts plain text — any HTML tags in the string are displayed as literal characters, not interpreted as markup. `innerHTML`, on the other hand, parses the string as HTML and creates corresponding DOM nodes. If untrusted input is passed to `innerHTML`, it can introduce malicious markup that executes JavaScript.
 
-This is a common cause of [DOM-based XSS](15_xss.md#3-dom-based-xss), where client-side JavaScript passes untrusted data to an unsafe API without appropriate validation or sanitization. Note that `innerHTML` does not execute `<script>` tags that it inserts, but other constructs — such as event-handler attributes like `<img src=x onerror="...">` — still trigger JavaScript.
+This is a common cause of [DOM-based XSS](15_xss.md#3-dom-based-xss), where client-side JavaScript passes untrusted data to an unsafe API without appropriate validation or sanitization. Although `innerHTML` does not execute `<script>` tags that it inserts, other constructs — such as event-handler attributes like `<img src=x onerror="...">` — still trigger JavaScript execution.
 
 ### Adding and Removing Elements
 
@@ -156,8 +165,11 @@ Through the DOM and other browser APIs, malicious JavaScript may read and modify
 Several browser security mechanisms help protect the document and its associated data:
 
 - The **[Same-Origin Policy](14_same_origin_policy.md)** restricts scripts from accessing documents and resources belonging to other origins.
+
 - **[Content Security Policy (CSP)](22_flask_talisman.md)** controls which scripts and other resources may be loaded or executed, helping mitigate XSS attacks.
+
 - The **`HttpOnly`** cookie flag (covered in [Cookies](07_cookies.md)) prevents JavaScript from directly reading cookies marked with this attribute. However, the browser still attaches those cookies to requests initiated by JavaScript, so `HttpOnly` prevents cookie *theft* but not authenticated requests made on behalf of the user.
+
 - **`X-Frame-Options`** and **CSP `frame-ancestors`** (covered in [Clickjacking](19_clickjacking.md)) restrict which websites can embed a page in a frame, helping prevent clickjacking.
 
 Together, these mechanisms limit the capabilities of malicious scripts and protect documents against different types of browser-based attacks.
