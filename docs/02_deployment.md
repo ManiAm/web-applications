@@ -68,7 +68,9 @@ app.run()
 
 or from the terminal:
 
-    $ flask run
+```bash
+flask run
+```
 
 This starts a lightweight server suitable for writing and testing code locally. It is not suitable for production use.
 

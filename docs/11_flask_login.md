@@ -181,7 +181,9 @@ def change_password():
 
 Save all the code snippets above into a single `app.py` and run it:
 
-    $ flask --app app run
+```bash
+flask --app app run
+```
 
 Open `http://127.0.0.1:5000/dashboard`. Flask-Login redirects you to `/login` because you are not authenticated. Log in with username `alice` and password `secret123`. After submitting, you are redirected to the dashboard and see a welcome message.
 

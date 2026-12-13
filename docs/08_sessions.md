@@ -33,7 +33,9 @@ On the next request, the server reads `theme=dark` from the cookie, and the user
 
 You could even try this for login tracking:
 
-    Set-Cookie: user-id=42
+```http
+Set-Cookie: user-id=42
+```
 
 The browser now sends `user-id=42` on every request, and the server uses it to identify the user. It seems to work — so why do we need anything more?
 
@@ -105,7 +107,9 @@ if __name__ == "__main__":
 
 Start the application:
 
-    $ python3 counter.py
+```bash
+python3 counter.py
+```
 
 Open `http://localhost:5000` and refresh the page several times. The counter increases because Flask stores it in the session cookie and reads it back on each request.
 
@@ -160,7 +164,9 @@ if __name__ == "__main__":
 
 Start the application:
 
-    $ python3 client_side.py
+```bash
+python3 client_side.py
+```
 
 Open `http://localhost:5000` in your browser.
 
@@ -183,11 +189,15 @@ Open `http://localhost:5000` in your browser.
 
 If you look at the actual cookie value in your browser's developer tools, you will see something like this:
 
-    session=eyJ1c2VybmFtZSI6Im1hbmkifQ.aRjTAw.FdfyCbjY8N0F4fXT8SP67_FDuCQ; HttpOnly; Path=/
+```text
+session=eyJ1c2VybmFtZSI6Im1hbmkifQ.aRjTAw.FdfyCbjY8N0F4fXT8SP67_FDuCQ; HttpOnly; Path=/
+```
 
 It has three parts, separated by dots:
 
-    <payload>.<timestamp>.<signature>
+```text
+<payload>.<timestamp>.<signature>
+```
 
 | Part | Example | What it is |
 |---|---|---|
@@ -197,8 +207,10 @@ It has three parts, separated by dots:
 
 The signature is calculated like this:
 
-    signing_key = HMAC_SHA1(secret_key, "cookie-session")
-    signature   = HMAC_SHA1(signing_key, payload + "." + timestamp)
+```text
+signing_key = HMAC_SHA1(secret_key, "cookie-session")
+signature   = HMAC_SHA1(signing_key, payload + "." + timestamp)
+```
 
 > You might have heard that SHA-1 is outdated. That is true for some uses, but when SHA-1 is used inside HMAC (as it is here), the known weaknesses do not apply. It is still considered safe for this purpose.
 
@@ -302,8 +314,10 @@ if __name__ == "__main__":
 
 Install the required packages and start the application:
 
-    $ pip install Flask-Session cachelib
-    $ python3 server_side.py
+```bash
+pip install Flask-Session cachelib
+python3 server_side.py
+```
 
 Open `http://localhost:5000` in your browser.
 

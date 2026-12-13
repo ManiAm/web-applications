@@ -49,7 +49,7 @@ flask db init
 
 This creates the folder structure Alembic uses to store migration scripts:
 
-```
+```text
 project/
 ├── app.py
 ├── migrations/

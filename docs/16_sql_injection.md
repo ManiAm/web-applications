@@ -122,9 +122,13 @@ if __name__ == "__main__":
 
 Create the table once before the first request:
 
-    $ sqlite3 comments.db "CREATE TABLE comments (author TEXT, body TEXT);"
+```bash
+sqlite3 comments.db "CREATE TABLE comments (author TEXT, body TEXT);"
+```
 
-    $ python3 app.py
+```bash
+python3 app.py
+```
 
 ORM query APIs (SQLAlchemy, Django's ORM, and similar) bind parameters the same way, as long as you do not drop to a raw statement and format it yourself. If a library offers a "text" or "raw" query helper, placeholders still apply. An ORM does not automatically make every database operation safe — dynamic SQL constructed inside raw queries or stored procedures must also use parameterized placeholders.
 

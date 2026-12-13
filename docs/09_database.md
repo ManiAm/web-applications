@@ -92,7 +92,9 @@ Instead of thinking in SQL strings, you work with Python objects — the ORM con
 
 Install it:
 
-    $ pip install flask-sqlalchemy
+```bash
+pip install flask-sqlalchemy
+```
 
 ### Defining a Model
 

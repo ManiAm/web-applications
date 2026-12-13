@@ -124,7 +124,7 @@ A serializer combines these three inputs into a single URL-safe string:
 
 For example, a token for a user with ID 42 as user data might look like:
 
-```
+```text
 NDI.ZxY3NA.hVw8Rk3GOMT1mRfxDnS7QZ2F0kQ
  │    │              │
  │    │              └─ Signature (HMAC)

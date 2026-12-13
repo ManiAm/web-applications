@@ -10,7 +10,7 @@ The same idea applies to other pages: limiting how often a user can submit a pas
 
 In a typical [production deployment](02_deployment.md), requests pass through a **reverse proxy** before reaching Flask:
 
-```
+```text
 Client  →  Nginx  →  Gunicorn  →  Flask
 ```
 

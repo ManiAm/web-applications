@@ -90,7 +90,7 @@ pip install python-dotenv
 
 Create a `.env` file in the project root:
 
-```
+```text
 SECRET_KEY=a-strong-random-value
 DATABASE_URL=sqlite:///app.db
 ```
@@ -119,7 +119,7 @@ Flask also supports a second dotenv file called `.flaskenv`. This file is specif
 
 A typical `.flaskenv`:
 
-```
+```text
 FLASK_APP=app.py
 FLASK_DEBUG=1
 ```

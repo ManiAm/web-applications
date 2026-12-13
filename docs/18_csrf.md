@@ -26,11 +26,13 @@ CSRF targets **state-changing** operations — actions that modify something on 
 
 The project layout:
 
-    ├── app.py
-    └── templates/
-        ├── login.html
-        ├── home.html
-        └── transfer_done.html
+```text
+├── app.py
+└── templates/
+    ├── login.html
+    ├── home.html
+    └── transfer_done.html
+```
 
 `app.py`:
 
@@ -192,7 +194,9 @@ if __name__ == "__main__":
 
 Start the application:
 
-    $ python3 app.py
+```bash
+python3 app.py
+```
 
 Open `http://localhost:5000`. No session exists yet, so Flask redirects to the login page. After entering valid credentials, the home page shows the user and the account balance:
 

@@ -119,7 +119,7 @@ Preflighted requests are anything that goes beyond what a plain HTML form can do
 
 The preflight asks the server: "Will you accept a `PUT` with a `Content-Type` header from this origin?"
 
-```
+```http
 OPTIONS /api/users/123 HTTP/1.1
 Host: api.example.com
 Origin: https://app.example.com
@@ -129,7 +129,7 @@ Access-Control-Request-Headers: Content-Type
 
 If the server permits the request, it responds with the allowed methods and headers:
 
-```
+```http
 HTTP/1.1 204 No Content
 Access-Control-Allow-Origin: https://app.example.com
 Access-Control-Allow-Methods: GET, POST, PUT
@@ -247,8 +247,10 @@ if __name__ == "__main__":
 
 Start both servers:
 
-    $ python3 server_a.py
-    $ python3 server_b.py
+```bash
+python3 server_a.py
+python3 server_b.py
+```
 
 Open `http://localhost:5000`. The page has two buttons: "Call SAME origin" and "Call CROSS origin".
 
@@ -276,7 +278,9 @@ The browser still sends the request to port 5001, and the server still responds 
 
 Install Flask-CORS:
 
-    $ pip install flask-cors
+```bash
+pip install flask-cors
+```
 
 Update `server_b.py` so it sends CORS headers, and allow only the page's origin:
 
@@ -332,7 +336,7 @@ CORS(app, resources={
 
 This produces the response header:
 
-```
+```http
 Access-Control-Allow-Origin: http://localhost:5000
 Access-Control-Allow-Credentials: true
 ```
@@ -343,7 +347,7 @@ When credentials are enabled, the server **cannot** use `*` as the allowed origi
 
 A common misconception is that CORS protects a server from being accessed. It does not. CORS only controls whether a **browser** lets JavaScript read a cross-origin response. The server itself is still reachable by anyone. For example, even without any CORS headers, a command-line tool can call the endpoint directly:
 
-```
+```text
 $ curl http://localhost:5001/secret
 {"message": "Top secret data from Server B", "token": "12345-SECRET"}
 ```

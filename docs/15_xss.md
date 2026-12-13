@@ -42,7 +42,7 @@ The attacker builds a URL that contains malicious script in a query parameter �
 
 Consider a search page that displays "Results for `<user input>`" in the HTML. If the server does not encode the input, the attacker can put a script tag in the search query:
 
-```
+```text
 https://example.com/search?q=<script>alert(1)</script>
 ```
 
@@ -110,7 +110,9 @@ if __name__ == "__main__":
 
 Start it and open `http://127.0.0.1:5000`:
 
-    $ python3 app.py
+```bash
+python3 app.py
+```
 
 Post a normal comment like `hello` — it appears on the page as expected. Now post `<script>alert("XSS")</script>`. Instead of showing those characters as text, the browser runs the script and an alert box pops up. That is XSS.
 
@@ -220,7 +222,9 @@ if __name__ == "__main__":
 
 Start it and open `http://127.0.0.1:5000`:
 
-    $ python3 app.py
+```bash
+python3 app.py
+```
 
 Try the same inputs that broke the vulnerable version. Post a normal comment like `hello` — it appears on the page as expected. Now post `<script>alert("XSS")</script>`. This time, no alert box appears. The page shows the literal characters `<script>alert("XSS")</script>` as plain text. Try `<b>hello</b>` as well — the page shows `<b>hello</b>` rather than bold text.
 

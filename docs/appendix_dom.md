@@ -50,7 +50,7 @@ Consider this HTML:
 
 The browser parses this into the following tree:
 
-```
+```text
 document
 ├── <!DOCTYPE html>
 └── html

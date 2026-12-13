@@ -40,7 +40,7 @@ With this single line, Flask-Talisman:
 
 CSP is the most powerful of these headers. It defines a whitelist of allowed sources for different resource types. The default policy that Flask-Talisman sets is very strict:
 
-```
+```text
 default-src 'self'
 ```
 

@@ -66,20 +66,28 @@ The parameters passed to `set_cookie` map directly to the cookie attributes the 
 
 Start the application:
 
-    $ python3 app.py
+```bash
+python3 app.py
+```
 
 Request the home page:
 
-    $ curl -v http://localhost:5000/
+```bash
+curl -v http://localhost:5000/
+```
 
 The response includes the `Set-Cookie` header:
 
-    < Set-Cookie: theme=dark; Expires=...; Max-Age=3600; HttpOnly; Path=/; SameSite=Strict
+```text
+< Set-Cookie: theme=dark; Expires=...; Max-Age=3600; HttpOnly; Path=/; SameSite=Strict
+```
 
 curl displays the header but does not store cookies automatically. To persist and resend cookies, use a cookie jar:
 
-    $ curl -c cookies.txt http://localhost:5000/
-    $ curl -b cookies.txt http://localhost:5000/profile
+```bash
+curl -c cookies.txt http://localhost:5000/
+curl -b cookies.txt http://localhost:5000/profile
+```
 
 The `-c` flag saves cookies to a file. The `-b` flag sends them back on the next request.
 
@@ -93,7 +101,9 @@ Open `http://localhost:5000/`. The browser stores the `theme` cookie silently. N
 
 Browsers also expose cookies to JavaScript through `document.cookie`, but only when the cookie is **not** marked `HttpOnly`:
 
-    document.cookie = "theme=dark; path=/";
+```javascript
+document.cookie = "theme=dark; path=/";
+```
 
 This is used for non-sensitive data such as UI preferences or analytics identifiers. Session identifiers and credentials should always be set by the server with `HttpOnly` so that page scripts cannot read them.
 

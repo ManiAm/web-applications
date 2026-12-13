@@ -86,7 +86,7 @@ This is more powerful than returning a raw HTML string because Jinja2 supports p
 
 By default, Flask looks for templates in a `templates/` directory under the application's root path. For a single-file application, this is the directory containing `app.py`:
 
-```
+```text
 project/
 ├── app.py
 └── templates/

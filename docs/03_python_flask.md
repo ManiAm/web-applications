@@ -4,7 +4,9 @@ Flask is a lightweight web framework for Python that provides URL routing, reque
 
 Install Flask:
 
-    $ pip install flask
+```bash
+pip install flask
+```
 
 ## A Simple Application
 
@@ -48,11 +50,15 @@ In this example, the `home()` function returns an HTML string. Flask converts th
 
 Run the application:
 
-    $ python3 app.py
+```bash
+python3 app.py
+```
 
 When the server starts, Flask displays a warning:
 
-    WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+```text
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+```
 
 This is expected. The built-in server is meant for local development and testing. Production deployment with a WSGI server like Gunicorn is covered in [Deployment](02_deployment.md).
 
@@ -189,7 +195,9 @@ if __name__ == '__main__':
 
 Visiting a non-existent URL (for example, `/nonexistent`) returns a `404 Not Found` response with the message:
 
-    Oops! This page does not exist.
+```text
+Oops! This page does not exist.
+```
 
 The `error` parameter passed to the handler contains details about the error, including any custom description set via `abort()`. The second value in the return tuple (`404`) sets the HTTP status code on the response — without it, Flask would return status `200 OK` even though the page was not found.
 
@@ -197,19 +205,27 @@ The `error` parameter passed to the handler contains details about the error, in
 
 In addition to `app.run()`, Flask provides a command-line interface (CLI) for starting the development server:
 
-    $ flask --app app run
+```bash
+flask --app app run
+```
 
 The `--app` option identifies the Python module containing the Flask application. If the application is defined in a file named `app.py` with an instance named `app`, Flask can discover it automatically:
 
-    $ flask run
+```bash
+flask run
+```
 
 By default, the server listens on `127.0.0.1:5000`. Use `--host` and `--port` to change these values:
 
-    $ flask --app app run --host=0.0.0.0 --port=8080
+```bash
+flask --app app run --host=0.0.0.0 --port=8080
+```
 
 Debug mode, described earlier in this section, can also be enabled from the CLI with `--debug`:
 
-    $ flask --app app run --debug
+```bash
+flask --app app run --debug
+```
 
 Both `app.run()` and `flask run` start the same Werkzeug development server. However, the Flask CLI is the recommended approach because it provides convenient command-line configuration, application discovery, and more robust error handling during automatic reloading.
 

@@ -6,13 +6,13 @@ An open redirect occurs when a web application takes a URL from user input and r
 
 Many applications redirect users after login — for example, back to the page they originally requested. This is usually done with a `next` parameter in the URL:
 
-```
+```text
 https://example.com/login?next=/dashboard
 ```
 
 After a successful login, the server reads `next` and redirects to `/dashboard`. If the server does not validate this parameter, an attacker can replace it with any URL:
 
-```
+```text
 https://example.com/login?next=https://evil.com/phishing
 ```
 
