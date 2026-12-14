@@ -1,20 +1,29 @@
-# Flask-Login
+# Authentication
 
-When a user visits a website, they expect to log in once and stay signed in as they navigate between pages. This requires two things:
+Many web pages are public — anyone can view them. But some pages should only be accessible to specific users: an account dashboard, an admin panel, or a personal profile. Before the server can decide whether to allow access, it needs to know *who* is making the request. This verification process is called **authentication** — proving that a user is who they claim to be.
 
-- **Authentication** verifies who the user is — typically by checking a username and password against a database.
-- A **[session](08_sessions.md)** remembers that the user has already been authenticated, so the server does not ask again on every request.
+## HTTP Authentication
+
+The HTTP protocol itself defines two built-in authentication schemes: **Basic** and **Digest**. In both, the browser prompts the user with a native dialog box, collects a username and password, and sends the credentials in an `Authorization` header. The server validates them and either grants or denies access. These schemes are covered in detail in [HTTP Authentication](https://github.com/ManiAm/hypertext-transfer-protocol/blob/master/docs/14-http-authentication.md).
+
+Both are part of the HTTP specification. However, modern web applications rarely use either one for user-facing login. The browser's native login dialog offers no customization — no branded login page, no "remember me" checkbox, no password reset link. There is no built-in logout mechanism, and there is no way to add features like multi-factor authentication or account lockout. Basic authentication is still used for machine-to-machine communication (such as internal APIs), but always over HTTPS.
+
+## Form-Based Authentication
+
+Modern web applications use **form-based authentication** instead. This approach is not defined in the HTTP specification — it is an application-level pattern built on top of standard HTTP features: HTML forms, cookies, and [sessions](08_sessions.md).
 
 Here is how the flow works:
 
-1. The user visits a login page and submits a username and password.
+1. The user visits a login page and submits a username and password through an HTML form.
 2. The server checks the credentials. If they are correct, it creates a session and sends back a session cookie.
 3. The browser automatically includes that cookie with every subsequent request.
 4. The server sees the cookie, finds the session, and knows who the user is — without asking for the password again.
 
-<img src="../pics/login.png" alt="login flow" width="550">
+<img src="../pics/login.png" alt="form-based authentication flow" width="550">
 
 This continues until the session expires or the user logs out.
+
+Because the login page is a regular HTML page, the application has full control over the experience — custom design, error messages, "remember me" options, password reset links, and multi-factor authentication. This is why virtually every website you log into today uses form-based authentication rather than HTTP Basic or Digest.
 
 ## Flask-Login
 
