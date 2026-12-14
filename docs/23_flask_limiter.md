@@ -1,6 +1,6 @@
-# Flask-Limiter
+# Rate Limiting
 
-Flask-Limiter is a Flask extension that limits how many times a client can request a page or submit a form within a given time period. This is called **rate limiting**.
+**Rate limiting** restricts how many times a client can request a page or submit a form within a given time period.
 
 Consider a login page with no rate limiting. An attacker can write a script that tries thousands of passwords per minute — a **brute-force attack**. Rate limiting stops this by saying, for example, "this IP address can only attempt to log in 5 times per minute." After that, further requests are rejected until the time window resets.
 
@@ -20,16 +20,28 @@ So why does Flask need its own rate limiter too?
 
 Nginx sees the raw HTTP request — the IP address, URL path, headers, and cookies. That is enough to block floods from a single IP. But Nginx does not know **who is logged in**. It cannot tell whether the person behind the request is `alice` or `bob`, or whether a particular user account has already been attempted 50 times today from different IPs.
 
-Flask-Limiter runs inside the application, where it has access to sessions, user accounts, and form data. This lets it enforce rules 
-that Nginx cannot. The following table shows the difference:
+An application-level rate limiter runs inside Flask, where it has access to sessions, user accounts, and form data. This lets it enforce rules that Nginx cannot:
 
-|                   | Nginx `limit_req`                 | Flask-Limiter |
-|-------------------|-----------------------------------|---------------|
+|                   | Nginx `limit_req`                 | Application-level rate limiter |
+|-------------------|-----------------------------------|--------------------------------|
 | **Where it runs** | Reverse proxy (before the app)    | Inside the Flask application |
 | **What it knows** | IP address, URL, headers, cookies | Logged-in user, session, form data |
 | **Best for**      | Blocking IP-based floods cheaply  | Per-user and per-account limits |
 
-Use **both** in production: Nginx as a first line of defense against raw floods, and Flask-Limiter for precise, user-aware limits that only the application can enforce.
+Use **both** in production: Nginx as a first line of defense against raw floods, and an application-level rate limiter for precise, user-aware limits that only the application can enforce.
+
+## Flask Rate Limiting Libraries
+
+Several Python libraries can add rate limiting to a Flask application:
+
+| Library | First Release | Algorithms | Backends | Notes |
+|---|---|---|---|---|
+| [Flask-Limiter](https://pypi.org/project/Flask-Limiter/) | Feb 2014 | Fixed window, moving window, sliding window counter | Redis, Memcached, in-memory | The standard choice. Built on the [`limits`](https://pypi.org/project/limits/) library. Mature, actively maintained, ~24M downloads/month. |
+| [throttled-py](https://pypi.org/project/throttled-py/) | Mar 2025 | Fixed window, sliding window, token bucket, leaky bucket, GCRA | Redis, in-memory | High-performance. Also supports FastAPI. Includes OpenTelemetry hooks for observability. |
+| [ratelink](https://pypi.org/project/ratelink/) | Feb 2026 | Token bucket, leaky bucket, fixed window, sliding window, sliding window log, GCRA | Memory, Redis, PostgreSQL, DynamoDB, MongoDB, multi-region | Feature-rich. Also supports FastAPI, Django, and aiohttp. Includes Prometheus and StatsD integration. Very new with limited adoption so far. |
+| [fluxrate](https://pypi.org/project/fluxrate/) | Mar 2026 | Token bucket, sliding window, fixed window, leaky bucket | In-memory only | Zero dependencies. Not Flask-specific — you wire it into Flask yourself via decorators or `before_request` hooks. No distributed backend support. |
+
+For most Flask applications, **Flask-Limiter** is the recommended choice due to its maturity, Flask-native API, production track record, and broad storage backend support. The rest of this document covers Flask-Limiter.
 
 ## Installation
 
@@ -295,19 +307,6 @@ For most applications, the default `fixed-window` is sufficient. Use `moving-win
 | Credential stuffing | Slow down automated tools testing stolen credentials |
 
 Rate limiting is not a complete solution on its own — it works best alongside account lockout policies, CAPTCHAs, and monitoring. But it is the simplest first step to stop automated abuse.
-
-## Other Flask Rate Limiting Libraries
-
-Flask-Limiter is the most widely used option, but it is not the only one. The table below lists Python rate limiting libraries that support Flask.
-
-| Library | First Release | Algorithms | Backends | Notes |
-|---|---|---|---|---|
-| [Flask-Limiter](https://pypi.org/project/Flask-Limiter/) | Feb 2014 | Fixed window, moving window, sliding window counter | Redis, Memcached, in-memory | The standard choice. Built on the [`limits`](https://pypi.org/project/limits/) library. Mature, actively maintained, ~24M downloads/month. |
-| [throttled-py](https://pypi.org/project/throttled-py/) | Mar 2025 | Fixed window, sliding window, token bucket, leaky bucket, GCRA | Redis, in-memory | High-performance. Also supports FastAPI. Includes OpenTelemetry hooks for observability. |
-| [ratelink](https://pypi.org/project/ratelink/) | Feb 2026 | Token bucket, leaky bucket, fixed window, sliding window, sliding window log, GCRA | Memory, Redis, PostgreSQL, DynamoDB, MongoDB, multi-region | Feature-rich. Also supports FastAPI, Django, and aiohttp. Includes Prometheus and StatsD integration. Very new with limited adoption so far. |
-| [fluxrate](https://pypi.org/project/fluxrate/) | Mar 2026 | Token bucket, sliding window, fixed window, leaky bucket | In-memory only | Zero dependencies. Not Flask-specific — you wire it into Flask yourself via decorators or `before_request` hooks. No distributed backend support. |
-
-For most Flask applications, **Flask-Limiter** remains the recommended choice due to its maturity, Flask-native API, production track record, and broad storage backend support.
 
 ---
 
