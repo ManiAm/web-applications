@@ -296,6 +296,19 @@ For most applications, the default `fixed-window` is sufficient. Use `moving-win
 
 Rate limiting is not a complete solution on its own — it works best alongside account lockout policies, CAPTCHAs, and monitoring. But it is the simplest first step to stop automated abuse.
 
+## Other Flask Rate Limiting Libraries
+
+Flask-Limiter is the most widely used option, but it is not the only one. The table below lists Python rate limiting libraries that support Flask.
+
+| Library | First Release | Algorithms | Backends | Notes |
+|---|---|---|---|---|
+| [Flask-Limiter](https://pypi.org/project/Flask-Limiter/) | Feb 2014 | Fixed window, moving window, sliding window counter | Redis, Memcached, in-memory | The standard choice. Built on the [`limits`](https://pypi.org/project/limits/) library. Mature, actively maintained, ~24M downloads/month. |
+| [throttled-py](https://pypi.org/project/throttled-py/) | Mar 2025 | Fixed window, sliding window, token bucket, leaky bucket, GCRA | Redis, in-memory | High-performance. Also supports FastAPI. Includes OpenTelemetry hooks for observability. |
+| [ratelink](https://pypi.org/project/ratelink/) | Feb 2026 | Token bucket, leaky bucket, fixed window, sliding window, sliding window log, GCRA | Memory, Redis, PostgreSQL, DynamoDB, MongoDB, multi-region | Feature-rich. Also supports FastAPI, Django, and aiohttp. Includes Prometheus and StatsD integration. Very new with limited adoption so far. |
+| [fluxrate](https://pypi.org/project/fluxrate/) | Mar 2026 | Token bucket, sliding window, fixed window, leaky bucket | In-memory only | Zero dependencies. Not Flask-specific — you wire it into Flask yourself via decorators or `before_request` hooks. No distributed backend support. |
+
+For most Flask applications, **Flask-Limiter** remains the recommended choice due to its maturity, Flask-native API, production track record, and broad storage backend support.
+
 ---
 
 [← Previous: Flask-Talisman](22_flask_talisman.md)
