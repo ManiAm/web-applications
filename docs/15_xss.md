@@ -264,7 +264,7 @@ The `<script>` tag is stripped, but the `<p>` tag is preserved as real HTML.
 
 **Do not build your own sanitizer** with a regular expression or a simple search for `<script>`. Attackers have many ways to bypass naive filters — event-handler attributes like `onerror` and `onload`, unusual character encodings, and deeply nested markup can all slip through. Use a maintained HTML sanitizer library (such as [nh3](https://github.com/messense/nh3) for Python) and allow only the tags and attributes the application actually needs.
 
-> **Note:** Sanitizing HTML does not make a value safe to concatenate into a SQL statement. That problem is [SQL injection](16_sql_injection.md), and the fix there is a bound parameter.
+> **Note:** Sanitizing HTML does not make a value safe to concatenate into a SQL statement. That problem is [SQL injection](16_sql_injection.md), and the fix there is a parameterized query.
 
 ### Content Security Policy (CSP)
 

@@ -31,7 +31,7 @@ A guide to web applications — how browser-facing software is structured, how a
 
 | # | Topic | Description |
 |----|-------|-------------|
-| 09 | [Database Integration](docs/09_database.md) | SQLite, raw queries with bound parameters, and Flask-SQLAlchemy ORM |
+| 09 | [Database Integration](docs/09_database.md) | SQLite, raw queries with parameterized placeholders, and Flask-SQLAlchemy ORM |
 | 10 | [Flask-Migrate](docs/10_flask_migrate.md) | Database schema migrations with Alembic, without losing data |
 
 ## Authentication

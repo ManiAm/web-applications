@@ -72,7 +72,7 @@ def get_user(username):
     return f'User: {user["username"]}'
 ```
 
-Notice the `?` in the query. This is a **bound parameter** — a placeholder that tells the database "a value goes here." The database receives the query text and the value as two separate pieces, so the value is always treated as data, never as part of the SQL command. This prevents **SQL injection**, an attack where malicious input alters the query itself. The [SQL Injection](16_sql_injection.md) topic covers this in detail.
+Notice the `?` in the query. This is a **placeholder** — it marks where a value will go. The actual value is passed as a separate argument, so the database always treats it as data, never as part of the SQL command. This technique is called a **parameterized query**, and it prevents **SQL injection** — an attack where malicious input alters the query itself. The [SQL Injection](16_sql_injection.md) topic covers this in detail, and the [Parameterized Queries](https://github.com/ManiAm/relational-databases/blob/master/docs/26_python_database_access.md#parameterized-queries) chapter in the relational databases series explains the concept in depth, including how placeholder syntax varies across database drivers.
 
 ## Flask-SQLAlchemy
 
@@ -169,7 +169,7 @@ def get_user(username):
     return f'User: {user.username}'
 ```
 
-SQLAlchemy automatically uses bound parameters for values supplied through its standard query interface, protecting those queries against SQL injection. However, SQL injection is still possible if you bypass the ORM and build raw SQL strings by concatenating user input. The [SQL Injection](16_sql_injection.md) topic covers this in detail.
+SQLAlchemy automatically uses parameterized queries for values supplied through its standard query interface, protecting those queries against SQL injection. However, SQL injection is still possible if you bypass the ORM and build raw SQL strings by concatenating user input. The [SQL Injection](16_sql_injection.md) topic covers this in detail.
 
 ---
 

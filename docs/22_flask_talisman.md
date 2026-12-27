@@ -2,7 +2,7 @@
 
 Flask-Talisman is a Flask extension that adds **security headers** to every HTTP response. Security headers tell the browser to enforce protections that application code alone cannot — like blocking mixed HTTP/HTTPS content, preventing [clickjacking](19_clickjacking.md), and restricting which scripts are allowed to run.
 
-Earlier chapters defend against attacks in application code (auto-escaping for [XSS](15_xss.md), tokens for [CSRF](18_csrf.md), bound parameters for [SQL injection](16_sql_injection.md)). Security headers add a second layer: even if the application code has a bug, the browser can still block the attack.
+Earlier chapters defend against attacks in application code (auto-escaping for [XSS](15_xss.md), tokens for [CSRF](18_csrf.md), parameterized queries for [SQL injection](16_sql_injection.md)). Security headers add a second layer: even if the application code has a bug, the browser can still block the attack.
 
 ## Installation
 
