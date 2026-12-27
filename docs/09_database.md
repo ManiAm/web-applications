@@ -2,13 +2,15 @@
 
 The earlier topics in this series used in-memory data structures — dictionaries for user stores, variables for session data. Those disappear when the server restarts. You could write data to flat files, but files become slow and unwieldy as the amount of data and the number of concurrent readers and writers grow. A **database** is a system designed specifically for persistent, structured, queryable storage.
 
+> This series uses **relational databases**, which organize data into tables with rows and columns and use **SQL** (Structured Query Language) for queries. Relational database concepts — tables, schemas, SQL syntax, indexes, and transactions — are covered in a [separate project](https://github.com/ManiAm/relational-databases).
+
 Real web applications store everything that matters — user accounts, posts, settings — in a database. This topic introduces database access in Flask using **SQLite** (a lightweight relational database) and **Flask-SQLAlchemy** (an ORM that maps Python classes to database tables).
 
 ## SQLite
 
 SQLite is a lightweight relational database that stores everything in a single file. It requires no separate server process. For small to medium applications and for learning, SQLite is the simplest starting point.
 
-<img src="../pics/sqlite.png" alt="segment" width="800">
+<img src="../pics/sqlite.png" alt="SQLite architecture" width="800">
 
 Python's standard library includes the `sqlite3` module, so you can create a database and define a table with no extra installation:
 
@@ -88,7 +90,7 @@ Instead of thinking in SQL strings, you work with Python objects — the ORM con
 
 **Flask-SQLAlchemy** integrates SQLAlchemy, Python's most widely used ORM, with Flask.
 
-<img src="../pics/SQLAlchemy.png" alt="segment" width="600">
+<img src="../pics/SQLAlchemy.png" alt="SQLAlchemy ORM layer" width="600">
 
 Install it:
 
